@@ -1,0 +1,32 @@
+# Default pipeline configuration. Copy to configs/exp_*.yaml for each experiment.
+
+detector:
+  weights: yolo11s.pt        # replace with your fine-tuned weights (runs/.../best.pt)
+  imgsz: 1280                # players/ball are small: higher resolution helps
+  conf: 0.25
+  device: 0                  # GPU index (Colab: 0). Use "cpu" for a smoke test.
+  # Must match the class order of the dataset you fine-tune on. Check data.yaml.
+  class_names: {0: ball, 1: goalkeeper, 2: player, 3: referee}
+  track_classes: [1, 2, 3]   # classes sent to the tracker (ball is handled separately)
+
+tracker:
+  config: bytetrack.yaml     # or botsort.yaml / a custom YAML (experiment E2)
+
+pitch_keypoints:
+  weights: null              # pose-model weights trained on a pitch-keypoint dataset
+  conf: 0.5                  # per-keypoint confidence threshold
+  min_points: 6              # need at least this many keypoints to fit a homography
+  # Map the keypoint index of YOUR dataset to a landmark name from
+  # pitchradar.pitch.LANDMARK_NAMES. Fill this in when you pick the dataset, e.g.:
+  #   0: corner_tl
+  #   1: l_pa_top_goalline
+  keypoint_to_landmark: {}
+
+homography:
+  ransac_px: 8.0             # RANSAC inlier threshold in pixels
+  smooth_alpha: 0.3          # 1.0 = no smoothing (experiment E4)
+  max_hold: 15               # frames to hold the last homography when detection fails
+
+team:
+  fit_frames: 30             # frames of crops used to fit the 2-cluster model
+  outlier_sigma: 2.5         # distance threshold for referee/goalkeeper outliers

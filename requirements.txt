@@ -1,0 +1,15 @@
+# torch/torchvision are preinstalled on Colab. Locally, install them from https://pytorch.org first.
+numpy
+opencv-python
+scikit-learn
+scipy
+pandas
+pyyaml
+tqdm
+matplotlib
+motmetrics
+ultralytics
+supervision
+huggingface_hub
+roboflow
+pytest

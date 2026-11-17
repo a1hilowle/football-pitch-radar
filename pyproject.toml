@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pitchradar"
+version = "0.1.0"
+description = "Single-camera soccer player tracking with a bird's-eye (pitch) view"
+requires-python = ">=3.9"
+dependencies = ["numpy", "opencv-python", "scikit-learn", "pyyaml", "pandas", "motmetrics"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
